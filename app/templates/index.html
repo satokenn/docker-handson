@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ node_name }} のSNS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <h1>{{ node_name }} のSNS</h1>
+    <p class="meta">このSNSは自分のPC上で動作しています（待受ポート {{ app_port }}，通信先 {{ peer_count }} 件）</p>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="compose-title">
+      <h2 id="compose-title">投稿する</h2>
+      <form id="post-form">
+        <textarea id="content" name="content" rows="3" maxlength="500"
+                  placeholder="いまどうしてる？" required></textarea>
+        <div class="compose-actions">
+          <span id="counter" class="counter">0 / 500</span>
+          <button type="submit" id="post-button">投稿</button>
+        </div>
+      </form>
+      <p id="form-message" class="message" role="status" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="status-title">
+      <h2 id="status-title">通信先SNSの接続状況</h2>
+      <ul id="peer-status" class="peer-status"></ul>
+      <p id="db-error" class="message error" role="alert" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="timeline-title">
+      <div class="timeline-head">
+        <h2 id="timeline-title">タイムライン</h2>
+        <button type="button" id="refresh-button">タイムラインを更新</button>
+      </div>
+      <p id="timeline-message" class="message" role="status" hidden></p>
+      <ol id="posts" class="posts"></ol>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
