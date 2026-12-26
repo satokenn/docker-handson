@@ -1,0 +1,10 @@
+# 実際の設定と秘密情報はコミットしない．
+.env
+
+# Pythonの生成物
+__pycache__/
+*.py[cod]
+.venv/
+
+# OSの生成物
+.DS_Store
